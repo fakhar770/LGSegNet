@@ -56,11 +56,7 @@ The main architecture is implemented in `Model.py` and contains:
 
 Example table format:
 
-| Region | Dice | IoU | Sensitivity | Specificity | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| WT | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
-| TC | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
-| ET | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
+
 
 ## Visual Examples
 
