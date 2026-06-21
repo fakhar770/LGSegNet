@@ -2,10 +2,6 @@
 
 Lightweight deep learning framework for 2D brain tumor segmentation from multimodal MRI slices. The project preprocesses BraTS-style MRI volumes into `.npy` slices, trains LGSegNet for multi-label tumor segmentation, and evaluates predictions with quantitative metrics and Grad-CAM based visual explanations.
 
-> Add one short project banner or sample output image here.
->
-> `![LGSegNet overview](assets/banner.png)`
-
 ## Overview
 
 LGSegNet is designed for segmentation of three standard brain tumor regions:
@@ -32,57 +28,34 @@ The main architecture is implemented in `Model.py` and contains:
 
 ## Architecture
 
-> Add architecture diagram here.
->
-> Recommended file path:
->
-> `assets/architecture.png`
->
-> Markdown:
->
-> `![LGSegNet architecture](assets/architecture.png)`
+![LGSegNet architecture](assets/architecture.png.png)
 
 ## Results
 
-> Add final quantitative results table image here.
->
-> Recommended file path:
->
-> `assets/results_table.png`
->
-> Markdown:
->
-> `![LGSegNet results](assets/results_table.png)`
+### Quantitative Performance
 
-Example table format:
-
-| Region | Dice | IoU | Sensitivity | Specificity | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| WT | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
-| TC | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
-| ET | Add value | Add value | Add value | Add value | Add value | Add value | Add value |
+| Model Variant | Phase | Label | Dice | Sensitivity | Specificity | Precision | Recall | F1 | AUC |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Proposed (LGSegNet) | Train | WT | 0.987 +/- 0.024 | 0.989 +/- 0.022 | 0.999 +/- 0.001 | 0.987 +/- 0.020 | 0.991 +/- 0.022 | 0.989 +/- 0.020 | 1.000 +/- 0.003 |
+| Proposed (LGSegNet) | Train | TC | 0.985 +/- 0.050 | 0.986 +/- 0.031 | 1.000 +/- 0.001 | 0.986 +/- 0.049 | 0.989 +/- 0.030 | 0.987 +/- 0.039 | 1.000 +/- 0.002 |
+| Proposed (LGSegNet) | Train | ET | 0.959 +/- 0.048 | 0.964 +/- 0.033 | 0.999 +/- 0.000 | 0.961 +/- 0.047 | 0.971 +/- 0.032 | 0.966 +/- 0.034 | 1.000 +/- 0.005 |
+| Proposed (LGSegNet) | Train | AVG | 0.977 +/- 0.039 | 0.980 +/- 0.024 | 1.000 +/- 0.000 | 0.978 +/- 0.036 | 0.983 +/- 0.023 | 0.976 +/- 0.029 | 1.000 +/- 0.003 |
+| Proposed (LGSegNet) | Val | WT | 0.959 +/- 0.015 | 0.946 +/- 0.006 | 0.999 +/- 0.000 | 0.973 +/- 0.014 | 0.948 +/- 0.006 | 0.961 +/- 0.007 | 0.992 +/- 0.002 |
+| Proposed (LGSegNet) | Val | TC | 0.968 +/- 0.035 | 0.959 +/- 0.017 | 1.000 +/- 0.000 | 0.980 +/- 0.024 | 0.961 +/- 0.016 | 0.971 +/- 0.017 | 0.997 +/- 0.001 |
+| Proposed (LGSegNet) | Val | ET | 0.941 +/- 0.035 | 0.950 +/- 0.023 | 1.000 +/- 0.000 | 0.939 +/- 0.032 | 0.956 +/- 0.021 | 0.947 +/- 0.021 | 0.997 +/- 0.001 |
+| Proposed (LGSegNet) | Val | AVG | 0.956 +/- 0.028 | 0.952 +/- 0.015 | 1.000 +/- 0.000 | 0.973 +/- 0.022 | 0.955 +/- 0.014 | 0.960 +/- 0.015 | 0.995 +/- 0.001 |
 
 ## Visual Examples
 
-> Add segmentation prediction examples here.
->
-> Recommended file path:
->
-> `assets/sample_predictions.png`
->
-> Markdown:
->
-> `![Sample predictions](assets/sample_predictions.png)`
+The following panels show MRI input, ground truth, LGSegNet prediction, and Grad-CAM++ explainability maps.
 
-> Add Grad-CAM or explainability examples here.
->
-> Recommended file path:
->
-> `assets/gradcam_examples.png`
->
-> Markdown:
->
-> `![Grad-CAM visualizations](assets/gradcam_examples.png)`
+### BraTS 2020
+
+![LGSegNet BraTS 2020 visual results](assets/Brat2020.png)
+
+### BraTS 2021
+
+![LGSegNet BraTS 2021 visual results](assets/brat2021.png)
 
 ## Repository Structure
 
