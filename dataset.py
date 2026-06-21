@@ -1,5 +1,5 @@
 import numpy as np
-import cv2 #https://www.jianshu.com/p/f2e88197e81d
+import cv2 
 import random
 
 from skimage.io import imread
@@ -24,7 +24,7 @@ class Dataset(torch.utils.data.Dataset):
     def __getitem__(self, idx):
         img_path = self.img_paths[idx]
         mask_path = self.mask_paths[idx]
-        # 读numpy数据(npy)的代码
+       
         npimage = np.load(img_path)
         npmask = np.load(mask_path)
         npimage = npimage.transpose((2, 0, 1))
@@ -55,7 +55,7 @@ class Dataset(torch.utils.data.Dataset):
         return npimage, nplabel
 
 
-        #读图片（如jpg、png）的代码
+        
         '''
         image = imread(img_path)
         mask = imread(mask_path)
